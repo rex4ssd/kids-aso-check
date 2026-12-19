@@ -107,7 +107,8 @@ def fields_md(title, sub, kw):
     if len(title) > 30: w.append(f"Title is {len(title)}/30 characters and will be truncated.")
     if len(sub) > 30: w.append(f"Subtitle is {len(sub)}/30 characters and will be truncated.")
     if len(kw) > 100: w.append(f"Keywords is {len(kw)}/100 characters; App Store Connect will reject it.")
-    if kw.strip() and re.search(r"\s", kw): w.append("Keywords contains spaces: use commas only (a,b,c). Every space wastes a character.")
+    # only a space next to a comma is wasted; "practice pad" is as long as "practice,pad"
+    if re.search(r"\s,|,\s|^\s|\s$", kw): w.append("Keywords has spaces next to commas: write a,b,c. Each space beside a comma wastes a character (spaces inside a phrase are fine).")
     if "，" in kw: w.append("Keywords uses a full-width comma '，'; Apple only accepts ','.")
     upper = tokens(title) + tokens(sub)
     d = [x for x in tokens(kw.replace(",", " ")) if x in upper]
@@ -215,7 +216,8 @@ RE = dict(
                      r"offline|no account|kid-?safe|coppa|werbefrei|ohne werbung|keine werbung|keine daten|"
                      r"sans (?:publicité|pub|achats intégrés|compte)|aucune (?:publicité|donnée)|hors ligne)\b|"
                      r"(無廣告|沒有廣告|不收集|不追蹤|離線|免註冊|無內購)", re.I),
-    price=re.compile(r"\b(free|discount|sale|cheap|kostenlos|gratis|rabatt|gratuit|gratuite|promo|réduction)\b|(免費|折扣|特價|限免)", re.I),
+    # "ad-free" / "werbefrei" are about ads, not price: an English price word must not follow "-" (same rule as the family copy validator)
+    price=re.compile(r"(?<![-\w])(free|discount|sale|cheap|kostenlos|gratis|rabatt|gratuit|gratuite|promo|réduction)(?!\w)|(免費|折扣|特價|限免)", re.I),
     forkids=re.compile(r"\b(for (?:kids|children|toddlers|babies)|für kinder|pour (?:les )?enfants)\b|(兒童專用|給孩子的|專為孩子)", re.I),
     tm=re.compile(r"\b(ghibli|disney|pixar|pok[eé]mon|peppa|paw patrol|bluey|cocomelon|sesame street|minecraft|lego|barbie|"
                   r"marvel|frozen|mickey|hello kitty|sanrio|baby shark|pinkfong|roblox|nintendo|mario|sonic)\b|"

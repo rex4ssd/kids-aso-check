@@ -13,7 +13,7 @@
 ## B. Field format warnings
 
 - Title or Subtitle over 30 characters; Keywords over 100.
-- Keywords containing any whitespace (must be `a,b,c`), or the full-width comma `，`.
+- Keywords with a space next to a comma (`a, b` wastes a character; write `a,b`), or the full-width comma `，`. Spaces inside a phrase (`practice pad`) are fine: same length as `practice,pad`.
 - Keywords repeating a word already in Title or Subtitle; Subtitle repeating a Title word (Apple combines fields, repeats waste characters).
 - Keywords under 80 of 100 characters: room for long-tail terms.
 
@@ -79,7 +79,7 @@ Overall: count rows not Below. ≥ total − 1 → 🏆 Above the kids-app bench
 Statuses: ✅ pass · ❌ fail · ⚠️ warn · ➖ not applicable. "Metadata" = Title + Subtitle + Keywords. "Fold" = first 3 non-empty description lines, max 250 characters. Match whole words, case-insensitive.
 
 1. **Age rating 4+**: `contentAdvisoryRating` is `4+`, else ⚠️.
-2. **No price words in metadata (Guideline 2.3.7)**: free, discount, sale, cheap, "N% off", kostenlos, gratis, Rabatt, gratuit, gratuite, promo, réduction, 免費, 免费, 折扣, 特價, 限免, 優惠 → ❌. "Free" counts.
+2. **No price words in metadata (Guideline 2.3.7)**: free, discount, sale, cheap, "N% off", kostenlos, gratis, Rabatt, gratuit, gratuite, promo, réduction, 免費, 免费, 折扣, 特價, 限免, 優惠 → ❌. "Free" counts, but not inside a hyphenated compound: "ad-free" is about ads, not price, and is allowed.
 3. **"For Kids" only in the Kids Category (2.3.8)**: "for kids / children / toddlers / babies / little ones", "für Kinder", "pour (les) enfants", 兒童專用, 給孩子的, 給小孩的, 專為孩子 in metadata. Not used → ✅; used and in Kids Category → ✅; used and not → ❌; unknown → ⚠️ ask.
 4. **No third-party trademarks (4.1(a))** in metadata or fold: Ghibli, Disney, Pixar, Pokémon, Peppa, Paw Patrol, Bluey, Cocomelon, Sesame Street, Minecraft, LEGO, Barbie, Marvel, Frozen, Mickey, Hello Kitty, Sanrio, Baby Shark, Pinkfong, Roblox, Nintendo, Mario, Sonic, Thomas the Tank, and Chinese forms (吉卜力, 迪士尼, 寶可夢, 皮卡丘, 佩佩豬, 粉紅豬, 汪汪隊, 樂高, 漫威, 冰雪奇緣, 米奇, 凱蒂貓, 三麗鷗, 鯊魚寶寶) → ❌.
 5. **Age or stage word in Title/Subtitle**: toddler, preschool(er), pre-k, kindergarten, baby/babies, infant, grade N, ages N, "3-5 (years)", Kleinkind, Vorschule, Kita, Grundschule, "ab N Jahren", "N Jahre", tout-petits, maternelle, primaire, "dès N ans", "N ans", 幼兒, 幼童, 學齡前, 幼稚園, 幼兒園, 大班, 國小, 一年級, "N 歲". In Title/Subtitle → ✅; only in Keywords or fold → ⚠️; nowhere → ❌.
