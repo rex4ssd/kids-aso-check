@@ -1,6 +1,7 @@
 ---
 name: kids-aso-check
 description: Check a kids or family iOS app's App Store optimization (ASO) with real data. Measures where the app ranks for its own keywords, compares it with the top kids apps for a search term (median and top 25%), and flags the App Review rules kids apps get rejected under (2.3.7 price words, 2.3.8 "For Kids", 4.1(a) trademarks, 1.3 Kids Category). Use when someone asks to audit, improve or "check the ASO" of an App Store app, asks why a kids app gets no downloads, wants keyword ideas for an education/kids app, or is preparing a kids app for App Review. Works from an App Store link, app ID or app name; uses only Apple's public iTunes API.
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kids_aso.py" *)
 ---
 
 # Kids App ASO Check
@@ -13,16 +14,18 @@ Only Apple's public iTunes Search / Lookup API is used: no account, no key, noth
 - **The app**: App Store URL, numeric app ID, or app name. A URL also sets the country.
 - **Country** (`--country`, default `us`): ranks differ per storefront. Use the market the user cares about.
 - **Subtitle and Keywords**: Apple's API does **not** return them. Ask the user to paste the Subtitle (store page) and the 100-character Keywords field (App Store Connect). Without them, only Title combinations are tested; say so in the report.
+- **Never invent the current Subtitle or Keywords.** If the user can't provide them, run without them and say so. You may test *candidate* keywords to suggest ideas, but label them clearly as suggestions, never as the app's current field.
 - **Kids Category?** (`--kids-category yes|no`): public data does not show it. Ask if the "For Kids" check fires.
 - **Peer search term** (`--term`): a phrase parents would type, e.g. `toddler games`, `kids piano`. If omitted, the best-ranking Title combination is used.
 
 ## 2. Run
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/kids-aso-check/scripts/kids_aso.py" all "<app>" \
+python3 "${CLAUDE_SKILL_DIR}/scripts/kids_aso.py" all "<app>" \
   --country us --subtitle "<subtitle>" --keywords "<a,b,c>" --term "<peer term>" --limit 15
 ```
 
+The script only calls Apple's public iTunes API (itunes.apple.com); nothing else is sent anywhere.
 Subcommands: `lookup` (app card only), `ranks`, `bench`, `kids`, `all`. Progress goes to stderr, the Markdown report to stdout.
 Each rank test is one real Apple search; `--limit 15` takes about 10 seconds. If Apple rate-limits (403/429), wait a minute and lower `--limit`.
 

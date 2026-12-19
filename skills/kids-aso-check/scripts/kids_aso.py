@@ -101,6 +101,25 @@ def tokens(s):
     return out
 
 
+# ── field format (same warnings as the web tool) ─────────────────────────
+def fields_md(title, sub, kw):
+    w = []
+    if len(title) > 30: w.append(f"Title is {len(title)}/30 characters and will be truncated.")
+    if len(sub) > 30: w.append(f"Subtitle is {len(sub)}/30 characters and will be truncated.")
+    if len(kw) > 100: w.append(f"Keywords is {len(kw)}/100 characters; App Store Connect will reject it.")
+    if kw.strip() and re.search(r"\s", kw): w.append("Keywords contains spaces: use commas only (a,b,c). Every space wastes a character.")
+    if "，" in kw: w.append("Keywords uses a full-width comma '，'; Apple only accepts ','.")
+    upper = tokens(title) + tokens(sub)
+    d = [x for x in tokens(kw.replace(",", " ")) if x in upper]
+    if d: w.append(f"Keywords repeats words already in Title/Subtitle: {', '.join(d)}. Apple combines fields; repeating wastes characters.")
+    d = [x for x in tokens(sub) if x in tokens(title)]
+    if d: w.append(f"Subtitle repeats Title words: {', '.join(d)}.")
+    if sub and kw and len(kw) < 80: w.append(f"Keywords uses only {len(kw)}/100 characters; room for long-tail terms.")
+    if not (sub or kw):
+        return ""
+    return "### Field format\n\n" + ("\n".join("- ⚠️ " + x for x in w) if w else "- ✅ Lengths and format are fine.")
+
+
 def build_keywords(title, sub, kw, limit):
     tT, tS = tokens(title), tokens(sub)
     tK = [s.strip().lower() for s in re.split(r"[,，]", kw or "") if len(s.strip()) >= 2]
@@ -322,6 +341,9 @@ def main():
     country = country_from(o.app, o.country)
     a = get_app(o.app, country, o.entity)
     parts = [app_card(a, country)]
+    fm = fields_md(a["trackName"], o.subtitle, o.keywords)
+    if fm and o.cmd != "lookup":
+        parts.append(fm)
     rows = None
     if o.cmd in ("ranks", "all"):
         rows = run_ranks(a, country, o.entity, o.subtitle, o.keywords, o.limit)

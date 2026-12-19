@@ -2,8 +2,19 @@
   "name": "kids-aso-check",
   "version": "1.0.0",
   "description": "App Store ASO check for kids apps: measured keyword ranks, a kids-app peer benchmark, and the review rules kids apps get rejected under. Public Apple data only, no account or key.",
-  "author": { "name": "RexCode", "url": "https://rexcode.app/" },
+  "author": {
+    "name": "RexCode",
+    "url": "https://rexcode.app/"
+  },
   "homepage": "https://rexcode.app/utility/aso_check/",
   "license": "MIT",
-  "keywords": ["aso", "app-store", "kids", "ios", "app-store-optimization", "made-for-kids"]
+  "keywords": [
+    "aso",
+    "app-store",
+    "kids",
+    "ios",
+    "app-store-optimization",
+    "made-for-kids"
+  ],
+  "repository": "https://github.com/rex4ssd/kids-aso-check"
 }
