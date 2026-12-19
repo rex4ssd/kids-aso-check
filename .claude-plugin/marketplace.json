@@ -1,0 +1,16 @@
+{
+  "name": "rexcode",
+  "description": "RexCode tools for kids-app developers.",
+  "owner": {
+    "name": "RexCode",
+    "url": "https://rexcode.app/"
+  },
+  "plugins": [
+    {
+      "name": "kids-aso-check",
+      "source": "./",
+      "description": "App Store ASO check for kids apps: measured keyword ranks, kids-app peer benchmark, review-rule checks.",
+      "version": "1.0.0"
+    }
+  ]
+}

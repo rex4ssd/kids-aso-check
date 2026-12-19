@@ -1,0 +1,27 @@
+# Kids App ASO Check — Claude plugin
+
+Check a kids app's App Store optimization with real data, from Claude:
+
+- **Keyword ranks, measured**: splits Title / Subtitle / Keywords the way Apple indexes them, runs a real search for each combination and scans the top 200.
+- **Kids-app peer benchmark**: median and top 25% of the top 20 kids apps for a search term (ratings, screenshots, iPad, languages, update cadence, trust signals).
+- **Review-rule checks**: the guidelines kids apps actually get rejected under (2.3.7, 2.3.8, 4.1(a), 1.3, 2.1, 2.3.6).
+
+Only Apple's public iTunes API is used. No account, no API key, no data sent anywhere else.
+Same engine as the free web tool: **https://rexcode.app/utility/aso_check/**
+
+## Install
+
+```
+/plugin marketplace add rex4ssd/kids-aso-check
+/plugin install kids-aso-check@rexcode
+```
+
+Then ask Claude, for example: *"Check the ASO of https://apps.apple.com/us/app/id6789842797"*.
+
+## Run without Claude
+
+```bash
+python3 skills/kids-aso-check/scripts/kids_aso.py all 6789842797 --term "kids drum"
+```
+
+Made by [RexCode](https://rexcode.app/), a small studio shipping ad-free kids apps.
