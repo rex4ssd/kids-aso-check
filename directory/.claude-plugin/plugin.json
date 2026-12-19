@@ -21,5 +21,6 @@
   "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://rexcode.app/utility/aso_check/?tab=claude",
   "supportUrl": "https://github.com/rex4ssd/kids-aso-check/issues",
-  "privacyPolicyUrl": "https://github.com/rex4ssd/kids-aso-check/blob/main/directory/README.md#privacy"
+  "privacyPolicyUrl": "https://github.com/rex4ssd/kids-aso-check/blob/main/directory/README.md#privacy",
+  "termsOfServiceUrl": "https://github.com/rex4ssd/kids-aso-check/blob/main/LICENSE"
 }

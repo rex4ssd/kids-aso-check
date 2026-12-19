@@ -22,7 +22,7 @@ This plugin has no connectors. Its skill sends requests to **one** outside servi
 
 | Service | What is sent | Why |
 |---|---|---|
-| Apple iTunes Search / Lookup API (`https://itunes.apple.com/`), public, no key | App ID, two-letter country code, and search terms (words from the app's Title, Subtitle, Keywords, or a term you give) | Look up the app's public store data and measure where it ranks |
+| Apple iTunes Search / Lookup API (itunes.apple.com), public, no key | App ID, two-letter country code, and search terms (words from the app's Title, Subtitle, Keywords, or a term you give) | Look up the app's public store data and measure where it ranks |
 
 Nothing else is contacted.
 
@@ -36,4 +36,4 @@ Nothing else is contacted.
 
 ## Support
 
-Issues: https://github.com/rex4ssd/kids-aso-check/issues · Made by [RexCode](https://rexcode.app/), MIT license.
+Issues: https://github.com/rex4ssd/kids-aso-check/issues · Made by [RexCode](https://rexcode.app/) · [MIT license](https://github.com/rex4ssd/kids-aso-check/blob/main/LICENSE) (terms of use).
