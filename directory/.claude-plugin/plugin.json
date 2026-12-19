@@ -1,7 +1,7 @@
 {
   "name": "kids-aso-check",
   "displayName": "Kids App ASO Check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "App Store ASO check for kids apps: measured keyword ranks, a kids-app peer benchmark, and the review rules kids apps get rejected under. Public Apple data only, no account or key.",
   "author": {
     "name": "RexCode",
