@@ -34,3 +34,11 @@ python3 skills/kids-aso-check/scripts/kids_aso.py all 6789842797 --term "kids dr
 ```
 
 Made by [RexCode](https://rexcode.app/), a small studio shipping ad-free kids apps.
+
+## Privacy
+
+- The plugin collects **no** personal data and has no server of its own.
+- Its only network requests go to Apple's public iTunes Search / Lookup API (`itunes.apple.com`), with the app ID, country and search terms needed for the check. No account, cookie or API key is used.
+- Anything you paste (Subtitle, Keywords) stays in your Claude conversation; the plugin sends it nowhere except as search terms to Apple.
+- No analytics, no tracking, no third-party services.
+- Questions: lode@rexcode.app
