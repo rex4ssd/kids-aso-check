@@ -7,7 +7,7 @@ Check a kids app's App Store optimization with real data, from Claude:
 - **Review-rule checks**: the guidelines kids apps actually get rejected under (2.3.7, 2.3.8, 4.1(a), 1.3, 2.1, 2.3.6).
 
 Only Apple's public iTunes API is used. No account, no API key, no data sent anywhere else.
-Same engine as the free web tool: **https://rexcode.app/utility/aso_check/**
+Same engine as the free web tool: **https://rexcode.app/utility/aso_check/** (install guide: [Use in Claude](https://rexcode.app/utility/aso_check/?tab=claude))
 
 ## Install
 
