@@ -1,5 +1,7 @@
 # Kids App ASO Check — Claude plugin
 
+**✅ Available in Claude's official plugin directory: [Kids App ASO Check](https://claude.ai/customize/plugins/id/4ef10a7f-245e-4861-837a-11dedf7d1929%40anthropic-plugin-directory?via=directory)**
+
 Check a kids app's App Store optimization with real data, from Claude:
 
 - **Keyword ranks, measured**: splits Title / Subtitle / Keywords the way Apple indexes them, runs a real search for each combination and scans the top 200.
