@@ -10,7 +10,7 @@ Built from shipping 13 ad-free kids apps. Free web version with a 100-point scor
 
 ## Try it
 
-- "Check the ASO of https://apps.apple.com/us/app/id6789842797"
+- "Check the ASO of [apps.apple.com/us/app/id6789842797](https://apps.apple.com/us/app/id6789842797)"
 - "Why does my kids app get no downloads? Compare it with the top toddler games."
 - "I'm submitting next week — will my Subtitle or Keywords get rejected?"
 
