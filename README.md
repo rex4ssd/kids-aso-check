@@ -18,6 +18,15 @@ Same engine as the free web tool: **https://rexcode.app/utility/aso_check/** (in
 
 Then ask Claude, for example: *"Check the ASO of https://apps.apple.com/us/app/id6789842797"*.
 
+## Two editions in this repo
+
+| Folder | What it is | Used by |
+|---|---|---|
+| repo root | Skill + bundled Python script (fast, exact) | `/plugin marketplace add rex4ssd/kids-aso-check` |
+| `directory/` | Skill + method document only, no script; Claude makes the Apple requests itself | Anthropic's plugin directory |
+
+Both follow the same method; `directory/skills/kids-aso-check/references/method.md` is the written spec.
+
 ## Run without Claude
 
 ```bash

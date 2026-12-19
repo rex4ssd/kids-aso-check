@@ -16,5 +16,6 @@
     "app-store-optimization",
     "made-for-kids"
   ],
-  "repository": "https://github.com/rex4ssd/kids-aso-check"
+  "repository": "https://github.com/rex4ssd/kids-aso-check",
+  "icon": ".claude-plugin/icon.png"
 }
